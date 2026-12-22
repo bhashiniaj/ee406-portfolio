@@ -44,42 +44,45 @@
     <div class="entry-card">
       <div class="entry-body">
             <h3><i class="fa-solid fa-sliders"></i> What I did</h3>
-            <p>This week I checked that the switching signal gets from the controller to the MOSFET gate.</p>
+            <p>This week I tested the gate-drive part of the converter. The aim was to check that the switching signal from the controller reaches the MOSFET gate correctly before testing the full converter.</p>
+            <p>I supplied the IR2110 gate driver with 12 V at VCC (pin 3) and 3.3 V at VDD (pin 9). Then I applied a PWM signal from the microcontroller PWM output to the LIN input (pin 12).</p>
             <div class="spec-list">
               <div class="spec"><div class="k">IR2110 VCC (pin 3)</div><div class="v">12 V</div></div>
               <div class="spec"><div class="k">IR2110 VDD (pin 9)</div><div class="v">3.3 V</div></div>
               <div class="spec"><div class="k">LIN (pin 12) input</div><div class="v">PWM <small>from microcontroller PWM output</small></div></div>
             </div>
-            <p>I applied the PWM signal to LIN, then used the oscilloscope to look at the driver output and at the MOSFET gate.</p>
+
+            <h3><i class="fa-solid fa-wave-square"></i> PWM input signal</h3>
+            <p>First, I looked at the PWM signal from the microcontroller on the oscilloscope. This is the signal I applied to the LIN pin of the IR2110.</p>
+            <figure class="fig medium">
+              <a href="images/week3-pwm-input.jpg" target="_blank" rel="noopener"><img src="images/week3-pwm-input.jpg" alt="Oscilloscope capture of the PWM signal from the microcontroller, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 20.0 microseconds per division, AC coupling." width="518" height="396"></a>
+              <figcaption><strong>Figure 3.1.</strong> Microcontroller PWM output applied to LIN (pin 12). 1.00 V/div, 20.0 µs/div.</figcaption>
+            </figure>
 
             <h3><i class="fa-solid fa-wave-square"></i> Gate-drive observations</h3>
-            <p>Both the driver output and the MOSFET gate show a rectangular switching signal that follows the PWM input.</p>
-
+            <p>Next, I measured the IR2110 output at LO (pin 1) relative to COM (pin 2). The output was a clean rectangular signal that switched in step with the PWM input.</p>
+            <p>Then I measured the IRF540N gate relative to its source (V<sub>GS</sub>). This signal also followed the PWM input, which shows that the gate driver is switching the MOSFET gate.</p>
             <div class="fig-grid">
               <figure class="fig">
-                <a href="images/week3-ir2110-lo-com.jpg" target="_blank" rel="noopener"><img src="images/week3-ir2110-lo-com.jpg" alt="Oscilloscope capture of the IR2110 LO output measured relative to COM, showing a rectangular pulse train. Settings on screen: channel 1 at 2.00 volts per division, 20.0 microseconds per division, AC coupling." width="650" height="479"></a>
-                <figcaption><strong>Figure 3.1.</strong> IR2110 output: LO (pin 1) relative to COM (pin 2). 2.00 V/div, 20.0 µs/div.</figcaption>
+                <a href="images/week3-ir2110-lo-com.jpg" target="_blank" rel="noopener"><img src="images/week3-ir2110-lo-com.jpg" alt="Oscilloscope capture of the IR2110 LO output measured relative to COM, showing a rectangular pulse train. Settings on screen: channel 1 at 2.00 volts per division, 20.0 microseconds per division, AC coupling." width="650" height="479" loading="lazy"></a>
+                <figcaption><strong>Figure 3.2.</strong> IR2110 output: LO (pin 1) relative to COM (pin 2). 2.00 V/div, 20.0 µs/div.</figcaption>
               </figure>
               <figure class="fig">
-                <a href="images/week3-irf540n-vgs.jpg" target="_blank" rel="noopener"><img src="images/week3-irf540n-vgs.jpg" alt="Oscilloscope capture of the IRF540N gate-to-source voltage, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 50.0 microseconds per division, AC coupling." width="696" height="508"></a>
-                <figcaption><strong>Figure 3.2.</strong> IRF540N gate relative to source (V<sub>GS</sub>). 1.00 V/div, 50.0 µs/div.</figcaption>
+                <a href="images/week3-irf540n-vgs.jpg" target="_blank" rel="noopener"><img src="images/week3-irf540n-vgs.jpg" alt="Oscilloscope capture of the IRF540N gate-to-source voltage, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 50.0 microseconds per division, AC coupling." width="696" height="508" loading="lazy"></a>
+                <figcaption><strong>Figure 3.3.</strong> IRF540N gate relative to source (V<sub>GS</sub>). 1.00 V/div, 50.0 µs/div.</figcaption>
               </figure>
             </div>
 
-            <figure class="fig medium">
-              <a href="images/week3-pwm-input.jpg" target="_blank" rel="noopener"><img src="images/week3-pwm-input.jpg" alt="Oscilloscope capture of the PWM signal from the microcontroller, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 20.0 microseconds per division, AC coupling." width="518" height="396" loading="lazy"></a>
-              <figcaption><strong>Figure 3.3.</strong> Microcontroller PWM output applied to LIN (pin 12). 1.00 V/div, 20.0 µs/div.</figcaption>
-            </figure>
-
-            <h3><i class="fa-solid fa-pen-ruler"></i> Version 2 layout</h3>
-            <p>After the bench test I started a Version 2 layout in KiCad. The new board is grouped into labelled sections: PV input, power stage, gate driver, 5 V regulator, ACS712 current sensor, sensing, and battery output. It also has a footprint for an STM32F103C8T6 “Blue Pill” board.</p>
+            <h3><i class="fa-solid fa-pen-ruler"></i> Starting the Version 2 layout</h3>
+            <p>After the bench test, I started a Version 2 PCB layout in KiCad. I grouped the new board into clear labelled sections: PV input, power stage, gate driver, 5 V regulator, ACS712 current sensor, sensing, and battery output.</p>
+            <p>The new layout also has a footprint for an STM32F103C8T6 “Blue Pill” board, so the controller can sit on the same PCB. This layout is still in progress.</p>
             <figure class="fig">
               <a href="images/pcb-v2-layout.png" target="_blank" rel="noopener"><img src="images/pcb-v2-layout.png" alt="KiCad PCB layout of the Version 2 boost converter board, with labelled areas for PV input, power stage, gate driver, 5 V regulator, ACS712 sensor, sensing, a Blue Pill microcontroller footprint and battery output." width="883" height="801" loading="lazy"></a>
               <figcaption><strong>Figure 3.4.</strong> Version 2 PCB layout in KiCad (work in progress).</figcaption>
             </figure>
 
             <h3><i class="fa-solid fa-forward"></i> Next work</h3>
-            <p>Test the converter in open loop and design the upgraded converter and meter PCBs.</p>
+            <p>Next week I will test the converter in open loop and record the first results. I will also continue designing the upgraded converter and meter PCBs.</p>
           </div>
     </div>
 

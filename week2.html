@@ -44,31 +44,32 @@
     <div class="entry-card">
       <div class="entry-body">
             <h3><i class="fa-solid fa-screwdriver-wrench"></i> What I did</h3>
-            <p>I soldered the components onto the Version 1 board, including the IC sockets, terminal blocks, capacitors, heatsinks and the current-sensor module.</p>
+            <p>This week I assembled the Version 1 board that I etched in Week 1. I soldered all the components onto the board and then checked the connections.</p>
+            <p>I started with the first joints on the copper side, including the pins of the IC sockets. Then I fitted the rest of the parts on the component side.</p>
+            <figure class="fig medium">
+              <a href="images/week1-pcb-copper-side.jpg" target="_blank" rel="noopener"><img src="images/week1-pcb-copper-side.jpg" alt="Copper side of the etched Version 1 PCB with drilled holes and the first solder joints on the IC socket pins." width="1424" height="1600"></a>
+              <figcaption><strong>Figure 2.1.</strong> Copper side of the board while I was soldering the first IC socket pins.</figcaption>
+            </figure>
 
-            <div class="fig-grid">
-              <figure class="fig">
-                <a href="images/week1-pcb-copper-side.jpg" target="_blank" rel="noopener"><img src="images/week1-pcb-copper-side.jpg" alt="Copper side of the etched Version 1 PCB with drilled holes and the first solder joints on the IC socket pins." width="1424" height="1600"></a>
-                <figcaption><strong>Figure 2.1.</strong> Copper side of the board while I was soldering the first IC socket pins.</figcaption>
-              </figure>
-              <figure class="fig">
-                <a href="images/week2-assembled-pcb.jpg" target="_blank" rel="noopener"><img src="images/week2-assembled-pcb.jpg" alt="Component side of the assembled Version 1 boost converter PCB, with blue terminal blocks, electrolytic capacitors, two heatsinks, IC sockets, resistors and an ACS712 current-sensor module." width="708" height="741"></a>
-                <figcaption><strong>Figure 2.2.</strong> The assembled Version 1 board, component side.</figcaption>
-              </figure>
-            </div>
+            <h3><i class="fa-solid fa-microchip"></i> The assembled board</h3>
+            <p>The finished board has blue terminal blocks for the input and output connections, electrolytic capacitors, IC sockets for the gate driver and control ICs, and resistors. The MOSFET and diode are mounted on heatsinks, and an ACS712 current-sensor module is fitted on the left side of the board.</p>
+            <figure class="fig medium">
+              <a href="images/week2-assembled-pcb.jpg" target="_blank" rel="noopener"><img src="images/week2-assembled-pcb.jpg" alt="Component side of the assembled Version 1 boost converter PCB, with blue terminal blocks, electrolytic capacitors, two heatsinks, IC sockets, resistors and an ACS712 current-sensor module." width="708" height="741"></a>
+              <figcaption><strong>Figure 2.2.</strong> The assembled Version 1 board, component side.</figcaption>
+            </figure>
 
             <h3><i class="fa-solid fa-plug-circle-check"></i> Checking the connections</h3>
-            <p>After soldering, I checked the connections with a multimeter.</p>
+            <p>After soldering, I checked the connections with a multimeter. This made sure the solder joints were connected properly before I powered the board for testing.</p>
 
             <h3><i class="fa-solid fa-circle-nodes"></i> Winding the boost inductor</h3>
-            <p>I wound the boost inductor on a toroidal core with enamelled copper wire.</p>
+            <p>I also made the boost inductor myself. I wound enamelled copper wire around a toroidal core to form the inductor for the converter's power stage.</p>
             <figure class="fig">
               <a href="images/week2-components-and-core.jpg" target="_blank" rel="noopener"><img src="images/week2-components-and-core.jpg" alt="Components laid out on a wooden desk before assembly: jumper wires, header strips, resistors, ceramic and electrolytic capacitors, TO-220 devices on heatsinks, IC packages, terminal blocks, a blue toroidal core and a coil of enamelled copper wire." width="1632" height="1224" loading="lazy"></a>
               <figcaption><strong>Figure 2.3.</strong> Parts before assembly, including the toroidal core and enamelled copper wire I used for the inductor.</figcaption>
             </figure>
 
             <h3><i class="fa-solid fa-forward"></i> Next work</h3>
-            <p>Check the PWM signal and the MOSFET gate drive.</p>
+            <p>Next week I will power the IR2110 gate driver, apply a PWM signal, and check the gate-drive waveforms on the oscilloscope.</p>
           </div>
     </div>
 
