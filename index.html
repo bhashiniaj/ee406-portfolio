@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bhashini A.J. | EE406 Individual Project Portfolio</title>
   <meta name="description" content="EE406 individual project portfolio of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system, University of Peradeniya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="container">
     <a class="brand" href="index.html">
-      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none'">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark" style="display:none" aria-hidden="true"><i class="fa-solid fa-solar-panel"></i></span>
       <span class="brand-text">
-        <strong>EE406 Project Portfolio</strong>
+        <strong>Bhashini A.J. · EE406</strong>
         <span>Faculty of Engineering, University of Peradeniya</span>
       </span>
     </a>
@@ -22,86 +27,197 @@
       <a href="index.html" aria-current="page">Home</a>
       <a href="project.html">Project</a>
       <a href="log.html">Weekly Log</a>
-      <a class="ext" href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a>
+      <a class="nav-ext" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> EE405 Portfolio</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-
-    <section class="intro">
-      <p class="course">EE406 Undergraduate Project II · Department of Electrical and Electronic Engineering</p>
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> EE406 · Individual Project</div>
       <h1>Bhashini A.J.</h1>
-      <p class="project-title">DC–DC Boost Converter for an EV-Integrated Photovoltaic System</p>
-      <p>I am an Electrical and Electronic Engineering undergraduate at the University of Peradeniya. This site is my individual logbook for EE406.</p>
-      <p>Our team is building a solar-assisted electric vehicle prototype that we will test around the faculty to collect readings. My part is the DC–DC boost converter that sits between the solar panel and the battery. Here I record how I fabricate, assemble, revise and bench-test it, week by week.</p>
+      <p class="hero-sub">DC–DC Boost Converter for an EV-Integrated Photovoltaic System</p>
+      <p>I am an Electrical and Electronic Engineering undergraduate at the University of Peradeniya. Our team is building a solar-assisted EV prototype, and my part is the boost converter that connects the solar panel to the battery. This portfolio is my weekly logbook for EE406.</p>
+      <div class="hero-meta">
+        <span><i class="fa-solid fa-id-card"></i> E/21/060</span>
+        <span><i class="fa-solid fa-bolt"></i> Electrical &amp; Electronic Engineering</span>
+        <span><i class="fa-solid fa-building-columns"></i> University of Peradeniya</span>
+      </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="log.html">Read the weekly log</a>
-        <a class="btn btn-secondary" href="project.html">Project overview</a>
-        <a class="btn btn-secondary" href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a>
+        <a class="btn btn-gold" href="log.html"><i class="fa-solid fa-book-open"></i> Read the weekly log</a>
+        <a class="btn btn-ghost" href="project.html"><i class="fa-solid fa-diagram-project"></i> Project overview</a>
+        <a class="btn btn-ghost" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-left"></i> EE405 Portfolio</a>
       </div>
-    </section>
-
-    <section>
-      <h2>Project details</h2>
-      <table class="facts">
-        <tr><th scope="row">Student</th><td>Bhashini A.J. (E/21/060)</td></tr>
-        <tr><th scope="row">Programme</th><td>B.Sc. Eng. (Hons.), Electrical and Electronic Engineering</td></tr>
-        <tr><th scope="row">Course</th><td>EE406, continuing from EE405</td></tr>
-        <tr><th scope="row">Team project</th><td>EV-integrated photovoltaic system</td></tr>
-        <tr><th scope="row">My contribution</th><td>DC–DC boost converter: PCB fabrication, assembly, layout revisions and bench testing</td></tr>
-        <tr><th scope="row">Contact</th><td><a href="mailto:e21060@eng.pdn.ac.lk">e21060@eng.pdn.ac.lk</a></td></tr>
-      </table>
-    </section>
-
-    <section>
-      <h2>Latest entries</h2>
-      <ul class="log-index">
-        <!-- Add the newest week at the top of this list -->
-        <li><a href="log.html#week-3"><span class="wk">Week 3</span><span>Checking the PWM and MOSFET gate drive</span></a></li>
-        <li><a href="log.html#week-2"><span class="wk">Week 2</span><span>Soldering, checking connections and winding the inductor</span></a></li>
-        <li><a href="log.html#week-1"><span class="wk">Week 1</span><span>Fabricating the Version 1 PCB</span></a></li>
-      </ul>
-    </section>
-
-    <section id="team">
-      <h2>Team and supervisor</h2>
-      <div class="team">
-        <div class="person">
-          <img src="images/team/my-photo.jpg" alt="Photo of Bhashini A.J.">
-          <h3>Bhashini A.J.</h3>
-          <p>E/21/060</p>
-          <p>Electrical and Electronic Engineering</p>
-        </div>
-        <div class="person">
-          <img src="images/team/soumya.jpg" alt="Photo of Athiyaman S.">
-          <h3>Athiyaman S.</h3>
-          <p>E/21/043</p>
-          <p>Electrical and Electronic Engineering</p>
-        </div>
-        <div class="person">
-          <img src="images/team/shakthi.jpg" alt="Photo of Shakthidharan S.">
-          <h3>Shakthidharan S.</h3>
-          <p>E/21/376</p>
-          <p>Electrical and Electronic Engineering</p>
-        </div>
-        <div class="person">
-          <img src="images/team/sir.jpg" alt="Photo of Dr. Prabath J. Binduhewa">
-          <h3>Dr. Prabath J. Binduhewa</h3>
-          <p>Project Supervisor</p>
-          <p>Senior Lecturer, Department of Electrical and Electronic Engineering</p>
-        </div>
-      </div>
-    </section>
-
+    </div>
+    <div class="hero-card">
+      <img src="images/week2-assembled-pcb.jpg" alt="The assembled Version 1 boost converter PCB, with terminal blocks, capacitors, heatsinks and a current-sensor module." width="708" height="741">
+      <div class="hc-cap">Version 1 boost converter board <span>Week 2</span></div>
+    </div>
   </div>
-</main>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><div class="ic"><i class="fa-solid fa-layer-group"></i></div><div><strong>Version 1 PCB</strong><span>Etched, assembled and checked</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-circle-nodes"></i></div><div><strong>Boost inductor</strong><span>Wound on a toroidal core</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-wave-square"></i></div><div><strong>Gate drive</strong><span>IR2110 and IRF540N waveforms captured</span></div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-pen-ruler"></i></div><div><strong>Version 2 layout</strong><span>In progress in KiCad</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <div class="kicker">About this portfolio</div>
+          <h2>From design to a working board</h2>
+          <div class="bar"></div>
+        </div>
+        <p>Our final-year project is an EV-integrated photovoltaic system. As a team, we are building a solar-assisted electric vehicle prototype that we will test around the faculty to collect readings.</p>
+        <p>My individual contribution is the <strong>DC–DC boost converter</strong>. In EE405 I designed it and drew the first PCB layout. In EE406 I am fabricating the PCB, assembling it, revising the layout, and testing it on the bench.</p>
+        <div class="tags">
+          <span class="tag"><i class="fa-solid fa-solar-panel"></i> Solar PV</span>
+          <span class="tag"><i class="fa-solid fa-bolt"></i> Boost converter</span>
+          <span class="tag"><i class="fa-solid fa-microchip"></i> IR2110 gate driver</span>
+          <span class="tag"><i class="fa-solid fa-microchip"></i> IRF540N MOSFET</span>
+          <span class="tag"><i class="fa-solid fa-pen-ruler"></i> KiCad PCB design</span>
+        </div>
+      </div>
+      <aside class="info-card">
+        <h3>Academic details</h3>
+        <div class="info-row"><span class="k">Name</span><span class="v">Bhashini A.J.</span></div>
+        <div class="info-row"><span class="k">Registration No.</span><span class="v">E/21/060</span></div>
+        <div class="info-row"><span class="k">Degree</span><span class="v">B.Sc. Eng. (Hons.)</span></div>
+        <div class="info-row"><span class="k">Field</span><span class="v">Electrical &amp; Electronic Eng.</span></div>
+        <div class="info-row"><span class="k">Course</span><span class="v">EE406 (continuing EE405)</span></div>
+        <div class="info-row"><span class="k">Email</span><span class="v"><a href="mailto:e21060@eng.pdn.ac.lk">e21060@eng.pdn.ac.lk</a></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Weekly log preview -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Weekly log</div>
+      <h2>Weekly progress</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="card-grid">
+      <a class="card week-card" href="week1.html">
+        <div class="thumb"><img src="images/week1-etched-pcb.jpg" alt="The etched Version 1 copper boards." loading="lazy"><span class="week-badge">Week 1</span></div>
+        <div class="body">
+          <h3>Fabricating the Version 1 PCB</h3>
+          <p>Etching the EE405 boost converter layout onto a copper board and preparing it for assembly.</p>
+          <span class="read-more">Open Week 1 <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a class="card week-card" href="week2.html">
+        <div class="thumb"><img src="images/week2-assembled-pcb.jpg" alt="The assembled Version 1 PCB." loading="lazy"><span class="week-badge">Week 2</span></div>
+        <div class="body">
+          <h3>Soldering, checking connections and winding the inductor</h3>
+          <p>Assembling the board, checking the connections with a multimeter, and winding the boost inductor.</p>
+          <span class="read-more">Open Week 2 <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a class="card week-card" href="week3.html">
+        <div class="thumb"><img src="images/week3-irf540n-vgs.jpg" alt="Oscilloscope capture of the IRF540N gate-to-source waveform." loading="lazy"><span class="week-badge">Week 3</span></div>
+        <div class="body">
+          <h3>Checking the PWM and MOSFET gate drive</h3>
+          <p>Powering the IR2110, applying PWM to LIN, and capturing the LO and V<sub>GS</sub> waveforms.</p>
+          <span class="read-more">Open Week 3 <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-navy" href="log.html"><i class="fa-solid fa-table-cells-large"></i> View all 14 weeks</a></p>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head center">
+      <div class="kicker">Project members</div>
+      <h2>Team and supervisor</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="team-grid">
+      <div class="card person me">
+        <img src="images/team/my-photo.jpg" alt="Photo of Bhashini A.J." loading="lazy">
+        <h3>Bhashini A.J.</h3>
+        <p class="reg">E/21/060</p>
+        <p class="role">B.Sc. Eng. (Hons.) — Electrical &amp; Electronic Engineering</p>
+        <span class="me-tag">Boost converter</span>
+      </div>
+      <div class="card person">
+        <img src="images/team/soumya.jpg" alt="Photo of Athiyaman S." loading="lazy">
+        <h3>Athiyaman S.</h3>
+        <p class="reg">E/21/043</p>
+        <p class="role">B.Sc. Eng. (Hons.) — Electrical &amp; Electronic Engineering</p>
+      </div>
+      <div class="card person">
+        <img src="images/team/shakthi.jpg" alt="Photo of Shakthidharan S." loading="lazy">
+        <h3>Shakthidharan S.</h3>
+        <p class="reg">E/21/376</p>
+        <p class="role">B.Sc. Eng. (Hons.) — Electrical &amp; Electronic Engineering</p>
+      </div>
+    </div>
+    <div class="supervisor">
+      <img src="images/team/sir.jpg" alt="Photo of Dr. Prabath J. Binduhewa" loading="lazy">
+      <div>
+        <div class="s-role">Project Supervisor</div>
+        <h3>Dr. Prabath J. Binduhewa</h3>
+        <p>Senior Lecturer, Department of Electrical &amp; Electronic Engineering, University of Peradeniya</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h3>Looking for my earlier work?</h3>
+        <p>The converter design and first PCB layout are in my EE405 portfolio.</p>
+      </div>
+      <a class="btn btn-navy" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open EE405 Portfolio</a>
+    </div>
+  </div>
+</section>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>Bhashini A.J. · EE406 Individual Project Portfolio · University of Peradeniya</p>
-    <p>Earlier work: <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a></p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>EE406 Portfolio</h4>
+        <p>Individual project logbook of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system. Department of Electrical &amp; Electronic Engineering, University of Peradeniya.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="project.html"><i class="fa-solid fa-chevron-right"></i>Project</a></li>
+          <li><a href="log.html"><i class="fa-solid fa-chevron-right"></i>Weekly Log</a></li>
+          <li><a href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-chevron-right"></i>EE405 Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:e21060@eng.pdn.ac.lk"><i class="fa-solid fa-envelope"></i>e21060@eng.pdn.ac.lk</a></li>
+          <li><a href="https://github.com/bhashiniaj"><i class="fa-brands fa-github"></i>github.com/bhashiniaj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">EE406 Individual Project · Faculty of Engineering, University of Peradeniya · 2026</div>
   </div>
 </footer>
 

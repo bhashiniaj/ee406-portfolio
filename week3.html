@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3: Checking the PWM and MOSFET gate drive | Bhashini A.J. EE406</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark" style="display:none" aria-hidden="true"><i class="fa-solid fa-solar-panel"></i></span>
+      <span class="brand-text">
+        <strong>Bhashini A.J. · EE406</strong>
+        <span>Faculty of Engineering, University of Peradeniya</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="log.html" aria-current="page">Weekly Log</a>
+      <a class="nav-ext" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> EE405 Portfolio</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="log.html">Weekly Log</a> / Week 3</div>
+    <h1>Week 3 — Checking the PWM and MOSFET gate drive</h1>
+    <p>Powering the IR2110, applying PWM to LIN, and capturing the LO and V<sub>GS</sub> waveforms.</p>
+    <div class="week-hero-meta"><span class="status done">&#10004; Complete</span><span class="status planned">Phase 1: Converter build and pre-power checks</span></div>
+  </div>
+</section>
+
+<section class="week-content">
+  <div class="container-narrow">
+    <div class="entry-card">
+      <div class="entry-body">
+            <h3><i class="fa-solid fa-sliders"></i> Test setup</h3>
+            <p>This week I checked that the switching signal gets from the controller to the MOSFET gate.</p>
+            <div class="spec-list">
+              <div class="spec"><div class="k">IR2110 VCC (pin 3)</div><div class="v">12 V</div></div>
+              <div class="spec"><div class="k">IR2110 VDD (pin 9)</div><div class="v">3.3 V</div></div>
+              <div class="spec"><div class="k">LIN (pin 12) input</div><div class="v">PWM <small>from microcontroller PWM output</small></div></div>
+            </div>
+            <p>I applied the PWM signal to LIN, then used the oscilloscope to look at the driver output and at the MOSFET gate.</p>
+
+            <div class="panel continuity">
+              <h4><i class="fa-solid fa-plug-circle-check"></i> Continuity checks</h4>
+              <p>No new continuity checks this week. The board-level checks are in <a href="week2.html">Week 2</a>.</p>
+            </div>
+
+            <div class="panel gate">
+              <h4><i class="fa-solid fa-wave-square"></i> Gate-drive observations</h4>
+              <p>I recorded two waveforms. Both show a rectangular switching signal that follows the PWM input.</p>
+              <p>The scope was on AC coupling for these captures, so the traces show the waveform shape but not its DC level. The scope did not display frequency, duty-cycle or voltage readouts, so I have only listed the settings visible on screen.</p>
+            </div>
+
+            <div class="fig-grid">
+              <figure class="fig">
+                <a href="images/week3-ir2110-lo-com.jpg" target="_blank" rel="noopener"><img src="images/week3-ir2110-lo-com.jpg" alt="Oscilloscope capture of the IR2110 LO output measured relative to COM, showing a rectangular pulse train. Settings on screen: channel 1 at 2.00 volts per division, 20.0 microseconds per division, AC coupling." width="650" height="479"></a>
+                <figcaption><strong>Figure 3.1.</strong> IR2110 output: LO (pin 1) relative to COM (pin 2).</figcaption>
+              </figure>
+              <figure class="fig">
+                <a href="images/week3-irf540n-vgs.jpg" target="_blank" rel="noopener"><img src="images/week3-irf540n-vgs.jpg" alt="Oscilloscope capture of the IRF540N gate-to-source voltage, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 50.0 microseconds per division, AC coupling." width="696" height="508"></a>
+                <figcaption><strong>Figure 3.2.</strong> IRF540N gate relative to source (V<sub>GS</sub>).</figcaption>
+              </figure>
+            </div>
+
+            <div class="table-wrap">
+              <table class="readings">
+                <thead>
+                  <tr><th>Waveform</th><th>Measured between</th><th>Scope settings visible</th><th>Frequency</th><th>Duty cycle</th><th>Voltage</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>IR2110 LO output</td><td>LO (pin 1) and COM (pin 2)</td><td>2.00 V/div, 20.0 µs/div, AC coupling, 1X probe</td><td><span class="status pending">Not shown</span></td><td><span class="status pending">Not shown</span></td><td><span class="status pending">Not shown</span></td></tr>
+                  <tr><td>IRF540N V<sub>GS</sub></td><td>Gate and source</td><td>1.00 V/div, 50.0 µs/div, AC coupling, 1X probe</td><td><span class="status pending">Not shown</span></td><td><span class="status pending">Not shown</span></td><td><span class="status pending">Not shown</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="fig medium">
+              <a href="images/week3-pwm-input.jpg" target="_blank" rel="noopener"><img src="images/week3-pwm-input.jpg" alt="Oscilloscope capture of the PWM signal from the microcontroller, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 20.0 microseconds per division, AC coupling." width="518" height="396" loading="lazy"></a>
+              <figcaption><strong>Figure 3.3.</strong> Reference capture: microcontroller PWM output applied to LIN (pin 12). Settings on screen: 1.00 V/div, 20.0 µs/div, AC coupling.</figcaption>
+            </figure>
+
+            <div class="panel output">
+              <h4><i class="fa-solid fa-gauge-high"></i> Converter output measurements</h4>
+              <p><span class="status pending"><i class="fa-regular fa-clock"></i> Pending</span> I have not measured the converter output yet. This week covered only the gate-drive path.</p>
+            </div>
+
+            <div class="panel design">
+              <h4><i class="fa-solid fa-pen-ruler"></i> Design in progress: Version 2 layout</h4>
+              <p>After the bench test I started a Version 2 layout in KiCad. The new board is grouped into labelled sections: PV input, power stage, gate driver, 5 V regulator, ACS712 current sensor, sensing, and battery output. It also has a footprint for an STM32F103C8T6 “Blue Pill” board. This layout is still in progress.</p>
+            </div>
+            <figure class="fig">
+              <a href="images/pcb-v2-layout.png" target="_blank" rel="noopener"><img src="images/pcb-v2-layout.png" alt="KiCad PCB layout of the Version 2 boost converter board, with labelled areas for PV input, power stage, gate driver, 5 V regulator, ACS712 sensor, sensing, a Blue Pill microcontroller footprint and battery output." width="883" height="801" loading="lazy"></a>
+              <figcaption><strong>Figure 3.4.</strong> Version 2 PCB layout in KiCad (work in progress).</figcaption>
+            </figure>
+
+            <h3><i class="fa-solid fa-forward"></i> Next steps</h3>
+            <p>Measure the converter output and confirm the frequency and duty cycle of the PWM signal.</p>
+          </div>
+    </div>
+
+    <nav class="week-pager" aria-label="Week navigation">
+      <a class="prev" href="week2.html"><small><i class="fa-solid fa-arrow-left"></i> Previous</small><strong>Week 2: Soldering, checking connections and winding the inductor</strong></a>
+      <a class="all" href="log.html"><i class="fa-solid fa-table-cells-large"></i> All weeks</a>
+      <a class="next" href="week4.html"><small>Next <i class="fa-solid fa-arrow-right"></i></small><strong>Week 4: Open-loop converter testing and upgraded PCB design</strong></a>
+    </nav>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>EE406 Portfolio</h4>
+        <p>Individual project logbook of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system. Department of Electrical &amp; Electronic Engineering, University of Peradeniya.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="project.html"><i class="fa-solid fa-chevron-right"></i>Project</a></li>
+          <li><a href="log.html"><i class="fa-solid fa-chevron-right"></i>Weekly Log</a></li>
+          <li><a href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-chevron-right"></i>EE405 Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:e21060@eng.pdn.ac.lk"><i class="fa-solid fa-envelope"></i>e21060@eng.pdn.ac.lk</a></li>
+          <li><a href="https://github.com/bhashiniaj"><i class="fa-brands fa-github"></i>github.com/bhashiniaj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">EE406 Individual Project · Faculty of Engineering, University of Peradeniya · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1: Fabricating the Version 1 PCB | Bhashini A.J. EE406</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark" style="display:none" aria-hidden="true"><i class="fa-solid fa-solar-panel"></i></span>
+      <span class="brand-text">
+        <strong>Bhashini A.J. · EE406</strong>
+        <span>Faculty of Engineering, University of Peradeniya</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="log.html" aria-current="page">Weekly Log</a>
+      <a class="nav-ext" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> EE405 Portfolio</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="log.html">Weekly Log</a> / Week 1</div>
+    <h1>Week 1 — Fabricating the Version 1 PCB</h1>
+    <p>Etching the EE405 boost converter layout onto a copper board and preparing it for assembly.</p>
+    <div class="week-hero-meta"><span class="status done">&#10004; Complete</span><span class="status planned">Phase 1: Converter build and pre-power checks</span></div>
+  </div>
+</section>
+
+<section class="week-content">
+  <div class="container-narrow">
+    <div class="entry-card">
+      <div class="entry-body">
+            <h3><i class="fa-solid fa-layer-group"></i> What I did</h3>
+            <p>I used the boost converter layout I developed in EE405 as Version 1, and etched it onto a copper board.</p>
+            <p>After etching, I prepared the board for assembly.</p>
+            <figure class="fig medium">
+              <a href="images/week1-etched-pcb.jpg" target="_blank" rel="noopener"><img src="images/week1-etched-pcb.jpg" alt="Two etched copper boards held in a hand, showing copper tracks and drilled pads of the Version 1 boost converter layout." width="1224" height="1632"></a>
+              <figcaption><strong>Figure 1.1.</strong> My etched Version 1 boards, drilled and ready for assembly.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/pcb-v1-layout.png" target="_blank" rel="noopener"><img src="images/pcb-v1-layout.png" alt="KiCad PCB layout of the Version 1 boost converter board, showing the inductor footprint, MOSFET, diode, IR2110 gate driver and connectors." width="842" height="796" loading="lazy"></a>
+              <figcaption><strong>Figure 1.2.</strong> The Version 1 layout from EE405 that I etched.</figcaption>
+            </figure>
+
+            <div class="panel continuity">
+              <h4><i class="fa-solid fa-plug-circle-check"></i> Continuity checks</h4>
+              <p>Not done this week. See <a href="week2.html">Week 2</a>.</p>
+            </div>
+            <div class="panel gate">
+              <h4><i class="fa-solid fa-wave-square"></i> Gate-drive observations</h4>
+              <p>Not tested this week.</p>
+            </div>
+            <div class="panel output">
+              <h4><i class="fa-solid fa-gauge-high"></i> Converter output measurements</h4>
+              <p>Not tested this week.</p>
+            </div>
+          </div>
+    </div>
+
+    <nav class="week-pager" aria-label="Week navigation">
+      <span class="empty"></span>
+      <a class="all" href="log.html"><i class="fa-solid fa-table-cells-large"></i> All weeks</a>
+      <a class="next" href="week2.html"><small>Next <i class="fa-solid fa-arrow-right"></i></small><strong>Week 2: Soldering, checking connections and winding the inductor</strong></a>
+    </nav>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>EE406 Portfolio</h4>
+        <p>Individual project logbook of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system. Department of Electrical &amp; Electronic Engineering, University of Peradeniya.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="project.html"><i class="fa-solid fa-chevron-right"></i>Project</a></li>
+          <li><a href="log.html"><i class="fa-solid fa-chevron-right"></i>Weekly Log</a></li>
+          <li><a href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-chevron-right"></i>EE405 Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:e21060@eng.pdn.ac.lk"><i class="fa-solid fa-envelope"></i>e21060@eng.pdn.ac.lk</a></li>
+          <li><a href="https://github.com/bhashiniaj"><i class="fa-brands fa-github"></i>github.com/bhashiniaj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">EE406 Individual Project · Faculty of Engineering, University of Peradeniya · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>

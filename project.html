@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Overview | Bhashini A.J. EE406</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="container">
     <a class="brand" href="index.html">
-      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none'">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark" style="display:none" aria-hidden="true"><i class="fa-solid fa-solar-panel"></i></span>
       <span class="brand-text">
-        <strong>EE406 Project Portfolio</strong>
+        <strong>Bhashini A.J. · EE406</strong>
         <span>Faculty of Engineering, University of Peradeniya</span>
       </span>
     </a>
@@ -21,97 +26,172 @@
       <a href="index.html">Home</a>
       <a href="project.html" aria-current="page">Project</a>
       <a href="log.html">Weekly Log</a>
-      <a class="ext" href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a>
+      <a class="nav-ext" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> EE405 Portfolio</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Project</div>
     <h1>Project overview</h1>
+    <p>An EV-integrated photovoltaic system, and where my DC–DC boost converter fits in it.</p>
+  </div>
+</section>
 
-    <h2>The team project</h2>
-    <p>Our final-year project is an EV-integrated photovoltaic system. As a team, we are building a solar-assisted electric vehicle prototype. We plan to drive it around the faculty and collect readings to see how much the solar panel contributes.</p>
+<!-- Team project -->
+<section class="section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <div class="kicker">The team project</div>
+          <h2>A solar-assisted EV prototype</h2>
+          <div class="bar"></div>
+        </div>
+        <p>Our final-year project is an EV-integrated photovoltaic system. As a team, we are building a solar-assisted electric vehicle prototype. We plan to drive it around the faculty and collect readings to see how much the solar panel contributes.</p>
+        <p>The solar panel's output voltage is lower than the battery voltage and changes with sunlight. The boost converter raises the panel voltage to a level that can charge the battery.</p>
+        <p>A microcontroller sends a PWM signal to an IR2110 gate driver. The driver switches an IRF540N MOSFET, and the duty cycle sets how much the voltage is stepped up.</p>
+      </div>
+      <figure class="fig">
+        <a href="images/pcb-v1-layout.png" target="_blank" rel="noopener"><img src="images/pcb-v1-layout.png" alt="KiCad PCB layout of the Version 1 boost converter board, showing the inductor footprint, MOSFET, diode, IR2110 gate driver and connectors." width="842" height="796"></a>
+        <figcaption><strong>Figure 1.</strong> Version 1 PCB layout in KiCad, carried over from EE405. This is the layout I etched in Week 1.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-    <h2>Where the boost converter fits</h2>
-    <p>The solar panel's output voltage is lower than the battery voltage and changes with sunlight. The boost converter raises the panel voltage to a level that can charge the battery.</p>
-    <p>A microcontroller sends a PWM signal to an IR2110 gate driver. The driver switches an IRF540N MOSFET, and the duty cycle sets how much the voltage is stepped up.</p>
-
-    <figure>
-      <div class="diagram">
-        <svg viewBox="0 0 760 250" role="img" aria-labelledby="dgm-title dgm-desc" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<!-- Diagram -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">System diagram</div>
+      <h2>Where the boost converter fits</h2>
+      <div class="bar"></div>
+    </div>
+    <figure class="card diagram-card" style="margin:0">
+      <div class="scroll">
+        <svg viewBox="0 0 800 270" role="img" aria-labelledby="dgm-title dgm-desc" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Segoe UI, Arial, sans-serif">
           <title id="dgm-title">System block diagram</title>
           <desc id="dgm-desc">The solar panel feeds the DC–DC boost converter, which charges the battery. The battery supplies the EV drive. A microcontroller sends PWM to the gate driver inside the converter. The boost converter block is highlighted as my individual contribution.</desc>
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#14284b"/>
-            </marker>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f2747"/></marker>
+            <linearGradient id="mine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3d6d"/><stop offset="1" stop-color="#0f2747"/></linearGradient>
           </defs>
-          <!-- Team scope outline -->
-          <rect x="6" y="6" width="748" height="238" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="6 5"/>
-          <text x="18" y="28" font-size="13" fill="#5b6573">Team: EV-integrated PV system</text>
+          <rect x="6" y="6" width="788" height="258" rx="14" fill="#fff" stroke="#b8c4d6" stroke-dasharray="7 6"/>
+          <text x="24" y="32" font-size="13" fill="#64748b" font-weight="600">TEAM: EV-INTEGRATED PV SYSTEM</text>
 
-          <!-- Solar panel -->
-          <rect x="24" y="80" width="130" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
-          <text x="89" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">Solar panel</text>
-          <text x="89" y="132" font-size="12" text-anchor="middle" fill="#5b6573">PV input</text>
+          <rect x="26" y="86" width="140" height="76" rx="12" fill="#e8f0fe" stroke="#2563eb"/>
+          <text x="96" y="119" font-size="16" text-anchor="middle" fill="#0f2747" font-weight="700">Solar panel</text>
+          <text x="96" y="140" font-size="12" text-anchor="middle" fill="#64748b">PV input</text>
 
-          <!-- Boost converter (my part) -->
-          <rect x="214" y="60" width="200" height="110" rx="6" fill="#14284b" stroke="#14284b"/>
-          <text x="314" y="92" font-size="15" text-anchor="middle" fill="#fff" font-weight="700">DC–DC boost converter</text>
-          <text x="314" y="114" font-size="12" text-anchor="middle" fill="#dfe6f2">Inductor · IRF540N · diode</text>
-          <text x="314" y="132" font-size="12" text-anchor="middle" fill="#dfe6f2">IR2110 gate driver</text>
-          <text x="314" y="158" font-size="12" text-anchor="middle" fill="#ffd98a" font-weight="700">My contribution</text>
+          <rect x="222" y="62" width="220" height="124" rx="14" fill="url(#mine)"/>
+          <text x="332" y="96" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">DC–DC boost converter</text>
+          <text x="332" y="119" font-size="12" text-anchor="middle" fill="#cfe0ff">Inductor · IRF540N · diode</text>
+          <text x="332" y="138" font-size="12" text-anchor="middle" fill="#cfe0ff">IR2110 gate driver</text>
+          <rect x="272" y="152" width="120" height="22" rx="11" fill="#d4a63a"/>
+          <text x="332" y="167" font-size="11.5" text-anchor="middle" fill="#0f2747" font-weight="700">MY CONTRIBUTION</text>
 
-          <!-- Battery -->
-          <rect x="474" y="80" width="120" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
-          <text x="534" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">Battery</text>
-          <text x="534" y="132" font-size="12" text-anchor="middle" fill="#5b6573">EV storage</text>
+          <rect x="498" y="86" width="130" height="76" rx="12" fill="#e8f0fe" stroke="#2563eb"/>
+          <text x="563" y="119" font-size="16" text-anchor="middle" fill="#0f2747" font-weight="700">Battery</text>
+          <text x="563" y="140" font-size="12" text-anchor="middle" fill="#64748b">EV storage</text>
 
-          <!-- EV drive -->
-          <rect x="644" y="80" width="98" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
-          <text x="693" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">EV drive</text>
-          <text x="693" y="132" font-size="12" text-anchor="middle" fill="#5b6573">motor / loads</text>
+          <rect x="676" y="86" width="104" height="76" rx="12" fill="#e8f0fe" stroke="#2563eb"/>
+          <text x="728" y="119" font-size="16" text-anchor="middle" fill="#0f2747" font-weight="700">EV drive</text>
+          <text x="728" y="140" font-size="12" text-anchor="middle" fill="#64748b">motor / loads</text>
 
-          <!-- Controller -->
-          <rect x="234" y="196" width="160" height="36" rx="6" fill="#f4f6fa" stroke="#14284b"/>
-          <text x="314" y="219" font-size="13" text-anchor="middle" fill="#14284b">Microcontroller (PWM)</text>
+          <rect x="247" y="214" width="170" height="38" rx="10" fill="#fbf3df" stroke="#d4a63a"/>
+          <text x="332" y="238" font-size="13" text-anchor="middle" fill="#0f2747" font-weight="600">Microcontroller (PWM)</text>
 
-          <!-- Arrows -->
-          <line x1="154" y1="115" x2="212" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="414" y1="115" x2="472" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="594" y1="115" x2="642" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
-          <line x1="314" y1="196" x2="314" y2="172" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
-          <text x="322" y="188" font-size="11" fill="#5b6573">PWM to LIN</text>
+          <line x1="166" y1="124" x2="220" y2="124" stroke="#0f2747" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="442" y1="124" x2="496" y2="124" stroke="#0f2747" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="628" y1="124" x2="674" y2="124" stroke="#0f2747" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="332" y1="214" x2="332" y2="190" stroke="#0f2747" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="340" y="207" font-size="11" fill="#64748b">PWM to LIN</text>
         </svg>
       </div>
-      <figcaption><strong>Figure 1.</strong> Simplified system diagram. The dark block is my individual contribution; everything inside the dashed outline is the team's overall system.</figcaption>
+      <figcaption style="padding:12px 4px 0;font-size:.88rem;color:var(--muted)"><strong style="color:var(--navy)">Figure 2.</strong> Simplified system diagram. The dark block is my individual contribution; everything inside the dashed outline is the team's overall system.</figcaption>
     </figure>
-
-    <h2>My contribution and the team's work</h2>
-    <table class="facts">
-      <tr><th scope="row">My individual work</th><td>The DC–DC boost converter: fabricating the PCB, assembling and soldering it, winding the inductor, revising the layout, and bench-testing the gate drive and converter output.</td></tr>
-      <tr><th scope="row">Team work</th><td>The overall solar-assisted EV prototype: integrating the panel, converter and battery on the vehicle, and running the test drives and data collection around the faculty.</td></tr>
-    </table>
-
-    <h2>From EE405 to EE406</h2>
-    <p>In EE405 I designed the boost converter and its first PCB layout. You can see that work on my <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 portfolio</a>. In EE406 I am turning that layout into a working board, testing it on the bench, and revising the layout where needed.</p>
-
-    <figure class="fig-small">
-      <img src="images/pcb-v1-layout.png" alt="KiCad PCB layout of the Version 1 boost converter board, showing the inductor footprint, MOSFET, diode, IR2110 gate driver and connectors." width="842" height="796" loading="lazy">
-      <figcaption><strong>Figure 2.</strong> Version 1 PCB layout in KiCad, carried over from EE405. This is the layout I etched in Week 1.</figcaption>
-    </figure>
-
-    <p><a href="log.html">Go to the weekly log →</a></p>
-
   </div>
-</main>
+</section>
+
+<!-- Contribution -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Roles</div>
+      <h2>My contribution and the team's work</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="split">
+      <div class="card role-card mine">
+        <div class="ic"><i class="fa-solid fa-user-gear"></i></div>
+        <h3>My individual work</h3>
+        <p>The DC–DC boost converter:</p>
+        <ul>
+          <li>Fabricating the PCB</li>
+          <li>Assembling and soldering the board</li>
+          <li>Winding the boost inductor</li>
+          <li>Revising the PCB layout</li>
+          <li>Bench-testing the gate drive and converter output</li>
+        </ul>
+      </div>
+      <div class="card role-card team">
+        <div class="ic"><i class="fa-solid fa-people-group"></i></div>
+        <h3>Team work</h3>
+        <p>The overall solar-assisted EV prototype:</p>
+        <ul>
+          <li>Integrating the panel, converter and battery on the vehicle</li>
+          <li>Test drives around the faculty</li>
+          <li>Collecting readings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EE405 to EE406 -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Progress</div>
+      <h2>From EE405 to EE406</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Design (EE405)</h3><p>I designed the boost converter and drew the first PCB layout. See my <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 portfolio</a>.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Build and test (EE406)</h3><p>I am turning that layout into a working board and testing it on the bench.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Revise (EE406)</h3><p>I have started revising the PCB layout as Version 2 in KiCad.</p></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-navy" href="log.html"><i class="fa-solid fa-book-open"></i> Go to the weekly log</a></p>
+  </div>
+</section>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>Bhashini A.J. · EE406 Individual Project Portfolio · University of Peradeniya</p>
-    <p>Earlier work: <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a></p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>EE406 Portfolio</h4>
+        <p>Individual project logbook of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system. Department of Electrical &amp; Electronic Engineering, University of Peradeniya.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="project.html"><i class="fa-solid fa-chevron-right"></i>Project</a></li>
+          <li><a href="log.html"><i class="fa-solid fa-chevron-right"></i>Weekly Log</a></li>
+          <li><a href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-chevron-right"></i>EE405 Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:e21060@eng.pdn.ac.lk"><i class="fa-solid fa-envelope"></i>e21060@eng.pdn.ac.lk</a></li>
+          <li><a href="https://github.com/bhashiniaj"><i class="fa-brands fa-github"></i>github.com/bhashiniaj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">EE406 Individual Project · Faculty of Engineering, University of Peradeniya · 2026</div>
   </div>
 </footer>
 

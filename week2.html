@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 2: Soldering, checking connections and winding the inductor | Bhashini A.J. EE406</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark" style="display:none" aria-hidden="true"><i class="fa-solid fa-solar-panel"></i></span>
+      <span class="brand-text">
+        <strong>Bhashini A.J. · EE406</strong>
+        <span>Faculty of Engineering, University of Peradeniya</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="log.html" aria-current="page">Weekly Log</a>
+      <a class="nav-ext" href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-arrow-up-right-from-square"></i> EE405 Portfolio</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="log.html">Weekly Log</a> / Week 2</div>
+    <h1>Week 2 — Soldering, checking connections and winding the inductor</h1>
+    <p>Assembling the board, checking connections with a multimeter, and winding the boost inductor.</p>
+    <div class="week-hero-meta"><span class="status done">&#10004; Complete</span><span class="status planned">Phase 1: Converter build and pre-power checks</span></div>
+  </div>
+</section>
+
+<section class="week-content">
+  <div class="container-narrow">
+    <div class="entry-card">
+      <div class="entry-body">
+            <h3><i class="fa-solid fa-screwdriver-wrench"></i> What I did</h3>
+            <p>I soldered the components onto the Version 1 board, including the IC sockets, terminal blocks, capacitors, heatsinks and the current-sensor module.</p>
+
+            <div class="fig-grid">
+              <figure class="fig">
+                <a href="images/week1-pcb-copper-side.jpg" target="_blank" rel="noopener"><img src="images/week1-pcb-copper-side.jpg" alt="Copper side of the etched Version 1 PCB with drilled holes and the first solder joints on the IC socket pins." width="1424" height="1600"></a>
+                <figcaption><strong>Figure 2.1.</strong> Copper side of the board while I was soldering the first IC socket pins.</figcaption>
+              </figure>
+              <figure class="fig">
+                <a href="images/week2-assembled-pcb.jpg" target="_blank" rel="noopener"><img src="images/week2-assembled-pcb.jpg" alt="Component side of the assembled Version 1 boost converter PCB, with blue terminal blocks, electrolytic capacitors, two heatsinks, IC sockets, resistors and an ACS712 current-sensor module." width="708" height="741"></a>
+                <figcaption><strong>Figure 2.2.</strong> The assembled Version 1 board, component side.</figcaption>
+              </figure>
+            </div>
+
+            <div class="panel continuity">
+              <h4><i class="fa-solid fa-plug-circle-check"></i> Continuity checks</h4>
+              <p>After soldering, I checked the connections with a multimeter.</p>
+            </div>
+
+            <h3><i class="fa-solid fa-circle-nodes"></i> Winding the boost inductor</h3>
+            <p>I wound the boost inductor on a toroidal core with enamelled copper wire.</p>
+            <div class="spec-list">
+              <div class="spec"><div class="k">Measured inductance</div><div class="v"><span class="status pending"><i class="fa-regular fa-clock"></i> Pending</span></div></div>
+            </div>
+            <figure class="fig">
+              <a href="images/week2-components-and-core.jpg" target="_blank" rel="noopener"><img src="images/week2-components-and-core.jpg" alt="Components laid out on a wooden desk before assembly: jumper wires, header strips, resistors, ceramic and electrolytic capacitors, TO-220 devices on heatsinks, IC packages, terminal blocks, a blue toroidal core and a coil of enamelled copper wire." width="1632" height="1224" loading="lazy"></a>
+              <figcaption><strong>Figure 2.3.</strong> Parts before assembly, including the toroidal core and enamelled copper wire I used for the inductor.</figcaption>
+            </figure>
+
+            <div class="panel gate">
+              <h4><i class="fa-solid fa-wave-square"></i> Gate-drive observations</h4>
+              <p>Not tested this week. See <a href="week3.html">Week 3</a>.</p>
+            </div>
+            <div class="panel output">
+              <h4><i class="fa-solid fa-gauge-high"></i> Converter output measurements</h4>
+              <p>Not tested this week.</p>
+            </div>
+          </div>
+    </div>
+
+    <nav class="week-pager" aria-label="Week navigation">
+      <a class="prev" href="week1.html"><small><i class="fa-solid fa-arrow-left"></i> Previous</small><strong>Week 1: Fabricating the Version 1 PCB</strong></a>
+      <a class="all" href="log.html"><i class="fa-solid fa-table-cells-large"></i> All weeks</a>
+      <a class="next" href="week3.html"><small>Next <i class="fa-solid fa-arrow-right"></i></small><strong>Week 3: Checking the PWM and MOSFET gate drive</strong></a>
+    </nav>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>EE406 Portfolio</h4>
+        <p>Individual project logbook of Bhashini A.J. — DC–DC boost converter for an EV-integrated photovoltaic system. Department of Electrical &amp; Electronic Engineering, University of Peradeniya.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+          <li><a href="project.html"><i class="fa-solid fa-chevron-right"></i>Project</a></li>
+          <li><a href="log.html"><i class="fa-solid fa-chevron-right"></i>Weekly Log</a></li>
+          <li><a href="https://bhashiniaj.github.io/bhashinij.github.io/"><i class="fa-solid fa-chevron-right"></i>EE405 Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:e21060@eng.pdn.ac.lk"><i class="fa-solid fa-envelope"></i>e21060@eng.pdn.ac.lk</a></li>
+          <li><a href="https://github.com/bhashiniaj"><i class="fa-brands fa-github"></i>github.com/bhashiniaj</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">EE406 Individual Project · Faculty of Engineering, University of Peradeniya · 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
