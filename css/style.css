@@ -161,7 +161,10 @@ p { margin: 0 0 1em; }
 .person h3 { font-size: 1.05rem; margin-bottom: 2px; }
 .person .reg { color: var(--blue); font-weight: 700; font-size: .82rem; letter-spacing: .04em; margin-bottom: 4px; }
 .person .role { color: var(--muted); font-size: .85rem; margin: 0; }
-.person.me { border-color: var(--gold); }
+.person .mail { margin-top: 10px; font-size: .85rem; }
+.person .mail a { color: var(--blue); font-weight: 600; word-break: break-all; }
+.person .mail i { margin-right: 4px; }
+.hero-card img { object-position: center top; }
 .person .me-tag { display: inline-block; margin-top: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); background: var(--gold-soft); padding: 3px 10px; border-radius: 999px; }
 .supervisor { margin: 28px auto 0; max-width: 620px; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 26px 30px; display: flex; gap: 24px; align-items: center; box-shadow: var(--shadow-lg); }
 .supervisor img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(212,166,58,.5); flex-shrink: 0; }
