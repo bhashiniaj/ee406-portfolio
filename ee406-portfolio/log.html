@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Log | Bhashini A.J. EE406</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none'">
+      <span class="brand-text">
+        <strong>EE406 Project Portfolio</strong>
+        <span>Faculty of Engineering, University of Peradeniya</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="log.html" aria-current="page">Weekly Log</a>
+      <a class="ext" href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1 id="top">Weekly log</h1>
+    <p>My week-by-week record of building and testing the DC–DC boost converter. In each entry I keep continuity checks, gate-drive observations and converter output measurements under separate headings.</p>
+
+    <ul class="log-index">
+      <!-- Add the newest week at the top of this list -->
+      <li><a href="#week-3"><span class="wk">Week 3</span><span>Checking the PWM and MOSFET gate drive</span></a></li>
+      <li><a href="#week-2"><span class="wk">Week 2</span><span>Soldering, checking connections and winding the inductor</span></a></li>
+      <li><a href="#week-1"><span class="wk">Week 1</span><span>Fabricating the Version 1 PCB</span></a></li>
+    </ul>
+
+    <!--
+    ============================================================
+    TEMPLATE FOR A NEW WEEK (Week 4 onward)
+    1. Copy everything between START and END below.
+    2. Paste it just above the "Week 3" entry (newest first).
+    3. Change the number in id="week-N" and the heading.
+    4. Add a matching line to the list above and to index.html.
+    5. Put new photos in the images folder, named like week4-description.jpg.
+    ============================================================
+    START
+    <article class="entry" id="week-N">
+      <h2>Week N — Title of this week's work</h2>
+      <p class="meta">Focus: one-line summary</p>
+
+      <h3>What I did</h3>
+      <p>Short paragraph in first person.</p>
+
+      <h3>Continuity checks</h3>
+      <p>...</p>
+
+      <h3>Gate-drive observations</h3>
+      <p>...</p>
+
+      <h3>Converter output measurements</h3>
+      <p>...</p>
+
+      <figure>
+        <img src="images/weekN-photo.jpg" alt="Describe what the photo shows" loading="lazy">
+        <figcaption><strong>Figure N.1.</strong> Caption text.</figcaption>
+      </figure>
+
+      <h3>Next steps</h3>
+      <p>...</p>
+      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+    </article>
+    END
+    Delete any heading that doesn't apply that week.
+    -->
+
+    <!-- ===================== WEEK 3 ===================== -->
+    <article class="entry" id="week-3">
+      <h2>Week 3 — Checking the PWM and MOSFET gate drive</h2>
+      <p class="meta">Focus: IR2110 gate driver and IRF540N gate signal</p>
+
+      <h3>Test setup</h3>
+      <p>This week I checked that the switching signal gets from the controller to the MOSFET gate. I supplied the IR2110 with 12 V at VCC (pin 3) and 3.3 V at VDD (pin 9).</p>
+      <p>I applied a PWM signal from the microcontroller PWM output to LIN (pin 12). Then I used the oscilloscope to look at the driver output and at the MOSFET gate.</p>
+
+      <h3>Continuity checks</h3>
+      <p>No new continuity checks this week. The board-level checks are recorded in <a href="#week-2">Week 2</a>.</p>
+
+      <h3>Gate-drive observations</h3>
+      <p>I recorded two waveforms. Both show a rectangular switching signal that follows the PWM input.</p>
+      <p>The scope was on AC coupling for these captures, so the traces show the waveform shape but not its DC level. The scope did not display frequency, duty-cycle or voltage readouts, so I have only listed the settings visible on screen.</p>
+
+      <div class="fig-grid">
+        <figure>
+          <img src="images/week3-ir2110-lo-com.jpg" alt="Oscilloscope capture of the IR2110 LO output measured relative to COM, showing a rectangular pulse train. Settings on screen: channel 1 at 2.00 volts per division, 20.0 microseconds per division, AC coupling." width="650" height="479" loading="lazy">
+          <figcaption><strong>Figure 3.1.</strong> IR2110 output: LO (pin 1) relative to COM (pin 2).</figcaption>
+        </figure>
+        <figure>
+          <img src="images/week3-irf540n-vgs.jpg" alt="Oscilloscope capture of the IRF540N gate-to-source voltage, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 50.0 microseconds per division, AC coupling." width="696" height="508" loading="lazy">
+          <figcaption><strong>Figure 3.2.</strong> IRF540N gate relative to source (V<sub>GS</sub>).</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-scroll">
+        <table class="readings">
+          <thead>
+            <tr><th>Waveform</th><th>Measured between</th><th>Scope settings visible</th><th>Frequency</th><th>Duty cycle</th><th>Voltage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>IR2110 LO output</td><td>LO (pin 1) and COM (pin 2)</td><td>2.00 V/div, 20.0 µs/div, AC coupling, 1X probe</td><td><span class="pending">Not shown</span></td><td><span class="pending">Not shown</span></td><td><span class="pending">Not shown</span></td></tr>
+            <tr><td>IRF540N V<sub>GS</sub></td><td>Gate and source</td><td>1.00 V/div, 50.0 µs/div, AC coupling, 1X probe</td><td><span class="pending">Not shown</span></td><td><span class="pending">Not shown</span></td><td><span class="pending">Not shown</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig-small">
+        <img src="images/week3-pwm-input.jpg" alt="Oscilloscope capture of the PWM signal from the microcontroller, showing a rectangular pulse train. Settings on screen: channel 1 at 1.00 volt per division, 20.0 microseconds per division, AC coupling." width="518" height="396" loading="lazy">
+        <figcaption><strong>Figure 3.3.</strong> Reference capture: microcontroller PWM output applied to LIN (pin 12). Settings on screen: 1.00 V/div, 20.0 µs/div, AC coupling.</figcaption>
+      </figure>
+
+      <h3>Converter output measurements</h3>
+      <p><span class="pending">Pending</span> I have not measured the converter output yet. This week covered only the gate-drive path.</p>
+
+      <h3>Design in progress: Version 2 layout</h3>
+      <div class="note">
+        <p>After the bench test I started a Version 2 layout in KiCad. The new board is grouped into labelled sections: PV input, power stage, gate driver, 5 V regulator, ACS712 current sensor, sensing, and battery output. It also has a footprint for an STM32F103C8T6 “Blue Pill” board. This layout is still in progress.</p>
+      </div>
+      <figure class="fig-small">
+        <img src="images/pcb-v2-layout.png" alt="KiCad PCB layout of the Version 2 boost converter board, with labelled areas for PV input, power stage, gate driver, 5 V regulator, ACS712 sensor, sensing, a Blue Pill microcontroller footprint and battery output." width="883" height="801" loading="lazy">
+        <figcaption><strong>Figure 3.4.</strong> Version 2 PCB layout in KiCad (work in progress).</figcaption>
+      </figure>
+
+      <h3>Next steps</h3>
+      <p>Measure the converter output and confirm the frequency and duty cycle of the PWM signal.</p>
+      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+    </article>
+
+    <!-- ===================== WEEK 2 ===================== -->
+    <article class="entry" id="week-2">
+      <h2>Week 2 — Soldering, checking connections and winding the inductor</h2>
+      <p class="meta">Focus: assembly, continuity and the boost inductor</p>
+
+      <h3>What I did</h3>
+      <p>I soldered the components onto the Version 1 board, including the IC sockets, terminal blocks, capacitors, heatsinks and the current-sensor module.</p>
+
+      <figure>
+        <img src="images/week1-pcb-copper-side.jpg" alt="Copper side of the etched Version 1 PCB with drilled holes and the first solder joints on the IC socket pins." width="1424" height="1600" loading="lazy">
+        <figcaption><strong>Figure 2.1.</strong> Copper side of the board while I was soldering the first IC socket pins.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/week2-assembled-pcb.jpg" alt="Component side of the assembled Version 1 boost converter PCB, with blue terminal blocks, electrolytic capacitors, two heatsinks, IC sockets, resistors and an ACS712 current-sensor module." width="708" height="741" loading="lazy">
+        <figcaption><strong>Figure 2.2.</strong> The assembled Version 1 board, component side.</figcaption>
+      </figure>
+
+      <h3>Continuity checks</h3>
+      <p>After soldering, I checked the connections with a multimeter.</p>
+
+      <h3>Winding the boost inductor</h3>
+      <p>I wound the boost inductor on a toroidal core with enamelled copper wire.</p>
+      <figure>
+        <img src="images/week2-components-and-core.jpg" alt="Components laid out on a wooden desk before assembly: jumper wires, header strips, resistors, ceramic and electrolytic capacitors, TO-220 devices on heatsinks, IC packages, terminal blocks, a blue toroidal core and a coil of enamelled copper wire." width="1632" height="1224" loading="lazy">
+        <figcaption><strong>Figure 2.3.</strong> Parts before assembly, including the toroidal core and enamelled copper wire I used for the inductor.</figcaption>
+      </figure>
+      <table class="facts">
+        <tr><th scope="row">Measured inductance</th><td><span class="pending">Pending</span></td></tr>
+      </table>
+
+      <h3>Gate-drive observations</h3>
+      <p>Not tested this week. See <a href="#week-3">Week 3</a>.</p>
+
+      <h3>Converter output measurements</h3>
+      <p>Not tested this week.</p>
+      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+    </article>
+
+    <!-- ===================== WEEK 1 ===================== -->
+    <article class="entry" id="week-1">
+      <h2>Week 1 — Fabricating the Version 1 PCB</h2>
+      <p class="meta">Focus: turning the EE405 layout into a board</p>
+
+      <h3>What I did</h3>
+      <p>I used the boost converter layout I developed in EE405 as Version 1, and etched it onto a copper board.</p>
+      <p>After etching, I prepared the board for assembly.</p>
+
+      <figure>
+        <img src="images/week1-etched-pcb.jpg" alt="Two etched copper boards held in a hand, showing copper tracks and drilled pads of the Version 1 boost converter layout." width="1224" height="1632" loading="lazy">
+        <figcaption><strong>Figure 1.1.</strong> My etched Version 1 boards, drilled and ready for assembly.</figcaption>
+      </figure>
+
+      <p>The layout I etched is shown on the <a href="project.html">project page</a> (Figure 2).</p>
+      <p class="back-top"><a href="#top">Back to top ↑</a></p>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Bhashini A.J. · EE406 Individual Project Portfolio · University of Peradeniya</p>
+    <p>Earlier work: <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

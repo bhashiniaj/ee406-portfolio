@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Overview | Bhashini A.J. EE406</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/uop-logo.png" alt="University of Peradeniya logo" onerror="this.style.display='none'">
+      <span class="brand-text">
+        <strong>EE406 Project Portfolio</strong>
+        <span>Faculty of Engineering, University of Peradeniya</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="project.html" aria-current="page">Project</a>
+      <a href="log.html">Weekly Log</a>
+      <a class="ext" href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Project overview</h1>
+
+    <h2>The team project</h2>
+    <p>Our final-year project is an EV-integrated photovoltaic system. As a team, we are building a solar-assisted electric vehicle prototype. We plan to drive it around the faculty and collect readings to see how much the solar panel contributes.</p>
+
+    <h2>Where the boost converter fits</h2>
+    <p>The solar panel's output voltage is lower than the battery voltage and changes with sunlight. The boost converter raises the panel voltage to a level that can charge the battery.</p>
+    <p>A microcontroller sends a PWM signal to an IR2110 gate driver. The driver switches an IRF540N MOSFET, and the duty cycle sets how much the voltage is stepped up.</p>
+
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 760 250" role="img" aria-labelledby="dgm-title dgm-desc" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <title id="dgm-title">System block diagram</title>
+          <desc id="dgm-desc">The solar panel feeds the DC–DC boost converter, which charges the battery. The battery supplies the EV drive. A microcontroller sends PWM to the gate driver inside the converter. The boost converter block is highlighted as my individual contribution.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#14284b"/>
+            </marker>
+          </defs>
+          <!-- Team scope outline -->
+          <rect x="6" y="6" width="748" height="238" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="6 5"/>
+          <text x="18" y="28" font-size="13" fill="#5b6573">Team: EV-integrated PV system</text>
+
+          <!-- Solar panel -->
+          <rect x="24" y="80" width="130" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
+          <text x="89" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">Solar panel</text>
+          <text x="89" y="132" font-size="12" text-anchor="middle" fill="#5b6573">PV input</text>
+
+          <!-- Boost converter (my part) -->
+          <rect x="214" y="60" width="200" height="110" rx="6" fill="#14284b" stroke="#14284b"/>
+          <text x="314" y="92" font-size="15" text-anchor="middle" fill="#fff" font-weight="700">DC–DC boost converter</text>
+          <text x="314" y="114" font-size="12" text-anchor="middle" fill="#dfe6f2">Inductor · IRF540N · diode</text>
+          <text x="314" y="132" font-size="12" text-anchor="middle" fill="#dfe6f2">IR2110 gate driver</text>
+          <text x="314" y="158" font-size="12" text-anchor="middle" fill="#ffd98a" font-weight="700">My contribution</text>
+
+          <!-- Battery -->
+          <rect x="474" y="80" width="120" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
+          <text x="534" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">Battery</text>
+          <text x="534" y="132" font-size="12" text-anchor="middle" fill="#5b6573">EV storage</text>
+
+          <!-- EV drive -->
+          <rect x="644" y="80" width="98" height="70" rx="6" fill="#f4f6fa" stroke="#14284b"/>
+          <text x="693" y="112" font-size="15" text-anchor="middle" fill="#14284b" font-weight="600">EV drive</text>
+          <text x="693" y="132" font-size="12" text-anchor="middle" fill="#5b6573">motor / loads</text>
+
+          <!-- Controller -->
+          <rect x="234" y="196" width="160" height="36" rx="6" fill="#f4f6fa" stroke="#14284b"/>
+          <text x="314" y="219" font-size="13" text-anchor="middle" fill="#14284b">Microcontroller (PWM)</text>
+
+          <!-- Arrows -->
+          <line x1="154" y1="115" x2="212" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="414" y1="115" x2="472" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="594" y1="115" x2="642" y2="115" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="314" y1="196" x2="314" y2="172" stroke="#14284b" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="322" y="188" font-size="11" fill="#5b6573">PWM to LIN</text>
+        </svg>
+      </div>
+      <figcaption><strong>Figure 1.</strong> Simplified system diagram. The dark block is my individual contribution; everything inside the dashed outline is the team's overall system.</figcaption>
+    </figure>
+
+    <h2>My contribution and the team's work</h2>
+    <table class="facts">
+      <tr><th scope="row">My individual work</th><td>The DC–DC boost converter: fabricating the PCB, assembling and soldering it, winding the inductor, revising the layout, and bench-testing the gate drive and converter output.</td></tr>
+      <tr><th scope="row">Team work</th><td>The overall solar-assisted EV prototype: integrating the panel, converter and battery on the vehicle, and running the test drives and data collection around the faculty.</td></tr>
+    </table>
+
+    <h2>From EE405 to EE406</h2>
+    <p>In EE405 I designed the boost converter and its first PCB layout. You can see that work on my <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 portfolio</a>. In EE406 I am turning that layout into a working board, testing it on the bench, and revising the layout where needed.</p>
+
+    <figure class="fig-small">
+      <img src="images/pcb-v1-layout.png" alt="KiCad PCB layout of the Version 1 boost converter board, showing the inductor footprint, MOSFET, diode, IR2110 gate driver and connectors." width="842" height="796" loading="lazy">
+      <figcaption><strong>Figure 2.</strong> Version 1 PCB layout in KiCad, carried over from EE405. This is the layout I etched in Week 1.</figcaption>
+    </figure>
+
+    <p><a href="log.html">Go to the weekly log →</a></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Bhashini A.J. · EE406 Individual Project Portfolio · University of Peradeniya</p>
+    <p>Earlier work: <a href="https://bhashiniaj.github.io/bhashinij.github.io/">EE405 Portfolio</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
